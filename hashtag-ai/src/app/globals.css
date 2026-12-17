@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --brand: #1451BA; --ink: #112F52; --soft: #F3F8FF; }
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-white text-ink antialiased; font-feature-settings: 'cv11', 'ss01'; }
+*:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
+::selection { background: #C5DAFB; }
+
+@layer components {
+  .card { @apply bg-white border border-line rounded-2xl shadow-card; }
+  .input { @apply w-full h-11 rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-ink-muted/70 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10 disabled:bg-brand-50 disabled:text-ink-muted; }
+  textarea.input { @apply h-auto py-2.5 leading-relaxed; }
+  .label { @apply block text-sm font-medium text-ink mb-1.5; }
+  .hint { @apply text-xs text-ink-muted mt-1; }
+  .table { @apply w-full text-sm; }
+  .table th { @apply text-left font-medium text-ink-muted text-xs uppercase tracking-wide px-4 py-3 bg-brand-50/60 border-b border-line whitespace-nowrap; }
+  .table td { @apply px-4 py-3 border-b border-line/70 align-middle; }
+  .table tr:last-child td { @apply border-b-0; }
+  .link { @apply text-brand font-medium hover:underline underline-offset-4; }
+  .container-x { @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8; }
+}
+
+/* Xəritə: rayon üzərinə gəldikdə qabarma effekti */
+.az-region { transition: transform .2s ease, filter .2s ease, fill .2s ease, stroke-width .2s ease; transform-box: fill-box; transform-origin: center; cursor: pointer; }
+.az-region.is-hover { transform: scale(1.08); filter: drop-shadow(0 6px 10px rgba(17,47,82,.35)); stroke: #0E3577; stroke-width: 1.4; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-area { box-shadow: none !important; border: none !important; }
+}
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.45);} 100% { box-shadow: 0 0 0 14px rgba(220,38,38,0);} }
+.recording { animation: pulse-ring 1.2s infinite; }
